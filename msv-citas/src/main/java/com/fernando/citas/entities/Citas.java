@@ -65,19 +65,21 @@ public class Citas {
 
 	}
 
-	public void ActualizarEstadoCita(EstadoCita nuevoEstadoCita) {
+	public void actualizarEstadoCita(EstadoCita nuevoEstadoCita) {
 		switch (this.estadoCita) {
 
-		case PEDIENTE -> {
-			if (!(nuevoEstadoCita.equals(EstadoCita.CONFIRMADA) || nuevoEstadoCita.equals(EstadoCita.CANCELADA)
-					|| nuevoEstadoCita.equals(EstadoCita.PEDIENTE)))
+		case PENDIENTE -> {
+			if (!(nuevoEstadoCita.equals(EstadoCita.CONFIRMADA) || 
+					nuevoEstadoCita.equals(EstadoCita.CANCELADA) || 
+					nuevoEstadoCita.equals(EstadoCita.PENDIENTE)))
 				throw new IllegalStateException("La cita con estado " + this.estadoCita + " solo puede cambiar a "
 						+ EstadoCita.CONFIRMADA + " o " + EstadoCita.CANCELADA);
 		}
 
 		case CONFIRMADA -> {
-			if (!(nuevoEstadoCita.equals(EstadoCita.EN_CURSO) || nuevoEstadoCita.equals(EstadoCita.CANCELADA)
-					|| nuevoEstadoCita.equals(EstadoCita.EN_CURSO)))
+			if (!(nuevoEstadoCita.equals(EstadoCita.EN_CURSO) || 
+					nuevoEstadoCita.equals(EstadoCita.CANCELADA)|| 
+					nuevoEstadoCita.equals(EstadoCita.CONFIRMADA)))
 				throw new IllegalStateException("La cita con estado " + this.estadoCita + " solo puede cambiar a "
 						+ EstadoCita.EN_CURSO + " o " + EstadoCita.CANCELADA);
 
@@ -111,11 +113,9 @@ public class Citas {
 	}
 
 	private void puedeActualizar() {
-		if (!(this.estadoCita.equals(EstadoCita.PEDIENTE) || 
-				this.estadoCita.equals(EstadoCita.CONFIRMADA))) {
+		if (!(this.estadoCita.equals(EstadoCita.CONFIRMADA))) {
 
-			throw new IllegalStateException("La cita se puede actualizar si esá en estado de: " + EstadoCita.PEDIENTE
-					+ " o " + EstadoCita.CONFIRMADA);
+			throw new IllegalStateException("La cita se puede actualizar si esá en estado de: " + EstadoCita.CONFIRMADA);
 		}
 	}
 	

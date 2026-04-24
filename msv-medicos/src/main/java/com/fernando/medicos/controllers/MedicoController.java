@@ -24,7 +24,7 @@ public class MedicoController extends CommonController<MedicoRequest, MedicoResp
     }
 
     @GetMapping("/id-medico/{id}")
-    public ResponseEntity<MedicoResponse> obtenerPorIdSinEstado(
+    public ResponseEntity<MedicoResponse> obtenerMedicoPorIdSinEstado(
             @PathVariable @Positive(message = "El ID debe ser positivo") Long id
     ) {
         return ResponseEntity.ok(service.obteneMedicoPorIdSinEstado(id));

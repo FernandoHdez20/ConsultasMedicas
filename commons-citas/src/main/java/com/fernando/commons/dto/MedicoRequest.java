@@ -43,20 +43,5 @@ public record MedicoRequest(
 ) {}
 
 
-/*
-    {
-        "nombre": "Ricardo",
-        "apellidoPaterno": "Juarez",
-        "apellidoMaterno": "Juazrez",
-        "edad": 40,
-        "email": "juan.perez@correo.com",
-        "telefono": "5512345678",
-        "cedulaProfesional": "ABC123456789",
-        "idEspecialidad": 2,
-
-    }
-
- */
-
 
 

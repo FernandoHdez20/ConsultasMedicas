@@ -21,12 +21,13 @@ import java.util.List;
 @Service
 @AllArgsConstructor
 @Slf4j
+@Transactional
 public class MedicoServiceImpl implements MedicoService {
 
     private final MedicoRepository medicoRepository;
     private final MedicoMapper medicoMapper;
     
-    private CitaClient citaClient;
+    private final CitaClient citaClient;
 
     @Override
     public List<MedicoResponse> listar() {
@@ -106,8 +107,7 @@ public class MedicoServiceImpl implements MedicoService {
     @Override
     public void eliminar(Long id) {
         Medico medico = obtenerMedicoOException(id);
-        
-        log.info("Eliminanodo medico con id: {}", id);
+        log.info("Eliminando Médico con id: {}", id);
         
         medicoTieneCitasAsignadas(id);
         
@@ -116,6 +116,7 @@ public class MedicoServiceImpl implements MedicoService {
         
   
     }
+
 
     private Medico obtenerMedicoOException(Long id) {
     	log.info("Buscando  con id {} ha sido eliminado");

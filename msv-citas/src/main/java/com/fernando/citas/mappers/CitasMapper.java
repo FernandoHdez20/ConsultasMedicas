@@ -26,7 +26,7 @@ public class CitasMapper implements CommonMapper<CitasRequest, CitasResponse, Ci
 				.idMedico(request.idMedico())
 				.fechaCita(request.fechaCita())
 				.sintomas(request.sintomas())
-				.estadoCita(EstadoCita.PEDIENTE)
+				.estadoCita(EstadoCita.PENDIENTE)
 				.estadoRegistro(EstadoRegistro.ACTIVO)
 				.build();
 	}

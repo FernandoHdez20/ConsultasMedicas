@@ -9,7 +9,7 @@ import lombok.Getter;
 @AllArgsConstructor
 @Getter
 public enum EstadoCita {
-	PEDIENTE(1L, "Pendiente de confirmar"),
+	PENDIENTE(1L, "Pendiente de confirmar"),
 	CONFIRMADA(2L, "Confirmada por el paciente"),
 	EN_CURSO(3L, "Paciente llego a su cita"),
 	FINALIZADA(4L, "Cita finalizada"),
